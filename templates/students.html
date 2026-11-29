@@ -1,0 +1,67 @@
+
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Student Task Manager</h2>
+
+<div class="container mt-4">
+
+    <h4 class="mb-3">Student List</h4>
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Gender</th>
+                <th>Mobile</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for student in students %}
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.first_name }}</td>
+                <td>{{ student.last_name }}</td>
+                <td>{{ student.gender }}</td>
+                <td>{{ student.mobile_number }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.course_name }}</td>
+                <td>
+                        <!--Edit button-->
+                        <a
+                             href="/edit_student/{{ student.std_id }}"
+                            class="btn btn-success btn-sm"
+                        >
+                            Edit
+                        </a>
+
+                        <!--Delete button-->
+
+                        <a
+                             href="/delete_student/{{ student.std_id }}"
+                            class="btn btn-danger btn-sm"
+                            onclick="return confirm('Are You Sure?')"
+                        >
+                            Delete
+                        </a>
+                    
+                </td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
